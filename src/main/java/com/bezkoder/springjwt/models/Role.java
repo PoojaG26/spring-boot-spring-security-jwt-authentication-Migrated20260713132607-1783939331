@@ -10,7 +10,7 @@ public class Role {
   private Integer id;
 
   @Enumerated(EnumType.STRING)
-  @Column(length = 20)
+  @Column(length = 20 // TODO: Consider extracting as named constant)
   private ERole name;
 
   public Role() {
@@ -26,6 +26,7 @@ public class Role {
   }
 
   public void setId(Integer id) {
+        Objects.requireNonNull(id, "id cannot be null");
     this.id = id;
   }
 
@@ -34,6 +35,7 @@ public class Role {
   }
 
   public void setName(ERole name) {
+        Objects.requireNonNull(name, "name cannot be null");
     this.name = name;
   }
 }
